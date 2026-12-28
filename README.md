@@ -41,15 +41,20 @@ CKEditor 5, so no external CDN is required at runtime.
     ```
     bundle install --without development test
     ```
-3. Restart Redmine.
-4. Change the text formatting (Administration > Settings > General > Text
+3. Create the table that stores the uploaded images (it is left untouched if it
+   already exists):
+    ```
+    bundle exec rake redmine:plugins:migrate RAILS_ENV=production
+    ```
+4. Restart Redmine.
+5. Change the text formatting (Administration > Settings > General > Text
    formatting) to CKEditor.
-5. Configure the plugin (Administration > Plugins > Configure), to change the
+6. Configure the plugin (Administration > Plugins > Configure), to change the
    toolbar items or the editing area height.
 
 The plugin mirrors its own static assets (the vendored CKEditor 5 build and
 translations) into `public/plugin_assets/redmine_ckeditor5` on every boot —
-no separate asset precompilation or `rake` task is required.
+no separate asset precompilation is required.
 
 ### Upgrade
 
@@ -58,7 +63,11 @@ no separate asset precompilation or `rake` task is required.
     ```
     bundle install --without development test
     ```
-3. Restart Redmine.
+3. Run the plugin migrations:
+    ```
+    bundle exec rake redmine:plugins:migrate RAILS_ENV=production
+    ```
+4. Restart Redmine.
 
 ### Uninstall
 
@@ -67,6 +76,9 @@ no separate asset precompilation or `rake` task is required.
 2. Delete the plugin directory (`plugins/redmine_ckeditor5`).
 3. Remove `public/plugin_assets/redmine_ckeditor5` if you want to clean up
    the mirrored assets.
+
+The `rich_rich_files` table and the images in `public/system/rich` are kept,
+because existing contents may still use them.
 
 ## CKEditor customization
 
