@@ -5,6 +5,7 @@ module RedmineCkeditor5::WikiFormatting
 
     def initialize(text, options = {})
       @text = text
+      @options = options
     end
 
     def to_html(&block)
@@ -29,15 +30,35 @@ module RedmineCkeditor5::WikiFormatting
       }
 
       auto_link!(text)
+      preserved.each.with_index(1) {|content, i|
+        text.gsub!("____preserved_#{i}____", content)
+      }
+
+      # Must run after the preserved blocks are back: they hold user HTML too.
       text = ActionController::Base.helpers.sanitize(text,
         :tags => RedmineCkeditor5.allowed_tags,
         :attributes => RedmineCkeditor5.allowed_attributes
       )
+      resolve_images(text)
+    end
 
-      preserved.each.with_index(1) {|content, i|
-        text.gsub!("____preserved_#{i}____", content)
-      }
-      text
+    private
+
+    # Redmine 7 resolves inline attachments (<img src="photo.png">) and @2x
+    # images in each formatter, through these scrubbers. Redmine 6 does not
+    # have them: ApplicationHelper#textilizable does it after the formatter.
+    def resolve_images(text)
+      return text unless Redmine::WikiFormatting.const_defined?(:InlineAttachmentsScrubber)
+      return text unless text.include?("<img")
+
+      scrubbers = [Redmine::WikiFormatting::HiresImagesScrubber.new]
+      unless @options[:inline_attachments] == false
+        scrubbers.unshift(Redmine::WikiFormatting::InlineAttachmentsScrubber.new(@options))
+      end
+
+      fragment = Loofah.html5_fragment(text)
+      scrubbers.each {|scrubber| fragment.scrub!(scrubber)}
+      fragment.to_s
     end
   end
 end
