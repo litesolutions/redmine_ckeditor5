@@ -1,0 +1,12 @@
+/*
+ * CKEditor writes the original size of the image in its width/height
+ * attributes. Redmine limits the width of wiki images (max-width: 100%) but
+ * not the height, so the image would be stretched when it is narrowed.
+ */
+div.wiki img[width][height] {
+  height: auto;
+}
+
+div.wiki figure.image_resized img {
+  width: 100%;
+}

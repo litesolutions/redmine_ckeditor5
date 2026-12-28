@@ -121,6 +121,7 @@ plugin_root = File.dirname(__FILE__)
 
 require plugin_root + '/redmine_ckeditor5/uri_escape_compat'
 require plugin_root + '/redmine_ckeditor5/helper'
+require plugin_root + '/redmine_ckeditor5/hooks'
 require plugin_root + '/redmine_ckeditor5/wiki_formatting/formatter'
 require plugin_root + '/redmine_ckeditor5/wiki_formatting/helper'
 require plugin_root + '/redmine_ckeditor5/application_helper_patch'
