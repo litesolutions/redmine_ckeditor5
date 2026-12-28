@@ -14,7 +14,7 @@ module RedmineCkeditor5
       end
     end
 
-    def get_image_filename(attrname)
+    def get_image_filename(attrname, *args)
       img = nil
 
       if attrname.sub!(/^data:([^\/]+)\/([^;]+);base64,/, '')
@@ -37,7 +37,7 @@ module RedmineCkeditor5
         img = if attrname.include?("/rich/rich_files/rich_files/")
           Rails.root.join("public#{URI.unescape(attrname)}").to_s
         else
-          super(attrname)
+          super(attrname, *args.first(1))
         end
       end
       img
