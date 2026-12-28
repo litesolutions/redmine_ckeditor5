@@ -18,12 +18,12 @@ CKEditor 5, so no external CDN is required at runtime.
 
 ## Requirements
 
-* Redmine 6.x (built and tested against 6.1.2). It relies on Redmine's
+* Redmine 6.x or 7.x (tested against 6.1.2 and 7.0.4). It relies on Redmine's
   Propshaft asset pipeline and may not work on older Redmine versions.
-* Ruby on Rails 7.2 (the version Redmine 6 ships with) — the plugin uses
+* Ruby on Rails 7.2 (Redmine 6) or 8.1 (Redmine 7) — the plugin uses
   [kt-paperclip](https://github.com/kreeti/kt-paperclip) instead of the
   original `paperclip` gem because `paperclip` is unmaintained and
-  incompatible with Rails 7.
+  incompatible with Rails 7 and later.
 * [ImageMagick](https://www.imagemagick.org/), for image thumbnails:
     ```
     # Debian/Ubuntu
